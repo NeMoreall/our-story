@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#221346">
+  <meta name="description" content="Наша история — маленькая игра-путешествие по нашим воспоминаниям.">
+  <meta property="og:title" content="Наша история 💗">
+  <meta property="og:description" content="Маленькая игра с нашими воспоминаниями. Нажми, чтобы открыть!">
+  <meta property="og:type" content="website">
+  <title>Наша история</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Фон: звёзды, луна, снег, сияние, парящие сердечки -->
+    <div class="sky" aria-hidden="true">
+      <div id="stars" class="stars"></div>
+      <div class="moon"></div>
+      <div class="glow glow--1"></div>
+      <div class="glow glow--2"></div>
+      <div class="glow glow--3"></div>
+      <div id="floaters" class="floaters"></div>
+      <div id="snow" class="snow"></div>
+    </div>
+
+    <!-- Новогодний город на заднем плане -->
+    <div id="skyline" class="skyline" aria-hidden="true"></div>
+
+    <!-- Верхняя панель -->
+    <header id="hud" class="hud" aria-hidden="true">
+      <div id="hearts" class="hearts" aria-label="Жизни"></div>
+      <div class="hud__progress">
+        <span id="progress-label" class="hud__label">Наша история</span>
+        <div class="progress"><div id="progress-fill" class="progress__fill"></div></div>
+      </div>
+      <button id="sound-btn" class="icon-btn" type="button" aria-label="Включить или выключить звук"></button>
+    </header>
+    <div id="now-playing" class="now-playing" aria-hidden="true"></div>
+
+    <!-- Игровое поле -->
+    <main id="stage" class="stage" aria-label="Игровое поле">
+      <div id="world" class="world">
+        <!-- плитки создаются в game.js -->
+        <div id="char" class="char" aria-hidden="true">
+          <div class="char-inner">
+            <svg class="char-svg" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pairHoodie" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#514a8a"/>
+                  <stop offset="1" stop-color="#332d60"/>
+                </linearGradient>
+                <linearGradient id="pairSweater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffa9c6"/>
+                  <stop offset="1" stop-color="#ff6f9f"/>
+                </linearGradient>
+                <linearGradient id="pairGirlHair" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d2505a"/>
+                  <stop offset="1" stop-color="#a5343f"/>
+                </linearGradient>
+                <linearGradient id="pairBoyHair" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4c372f"/>
+                  <stop offset="1" stop-color="#33231f"/>
+                </linearGradient>
+              </defs>
+
+              <!-- ===== Девочка (справа): Дашенька ===== -->
+              <!-- задние длинные волосы -->
+              <path d="M150 27 C118 27 107 55 109 92 C110 111 117 126 126 131 L174 131 C183 126 190 111 191 92 C193 55 182 27 150 27 Z" fill="url(#pairGirlHair)"/>
+              <!-- ножки и ботиночки -->
+              <rect x="140" y="132" width="8" height="23" rx="4" fill="#ffe4d4"/>
+              <rect x="152" y="132" width="8" height="23" rx="4" fill="#ffe4d4"/>
+              <ellipse cx="142" cy="158" rx="10.5" ry="6" fill="#fff6fb"/>
+              <ellipse cx="158" cy="158" rx="10.5" ry="6" fill="#fff6fb"/>
+              <!-- платье-свитер -->
+              <path d="M129 93 C136 84 164 84 171 93 L177 136 C177 142 123 142 123 136 Z" fill="url(#pairSweater)"/>
+              <!-- рука к нему -->
+              <path d="M133 103 L117 112" stroke="#ff8fb0" stroke-width="11" stroke-linecap="round"/>
+              <!-- рука вниз -->
+              <path d="M168 102 L179 123" stroke="#ff8fb0" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="180" cy="126" r="6" fill="#ffe4d4"/>
+              <!-- голова -->
+              <circle cx="150" cy="60" r="28" fill="#ffe4d4"/>
+              <!-- чёлка и пряди -->
+              <path d="M122 61 C120 38 134 27 150 27 C166 27 180 38 178 61 C174 50 168 44 162 43 C158 49 150 47 146 41 C138 43 130 50 122 61 Z" fill="url(#pairGirlHair)"/>
+              <path d="M123 56 C116 74 116 97 124 113 C129 99 128 78 130 62 Z" fill="url(#pairGirlHair)"/>
+              <path d="M177 56 C184 74 184 97 176 113 C171 99 172 78 170 62 Z" fill="url(#pairGirlHair)"/>
+              <!-- глазки, румянец, улыбка -->
+              <g class="char-eyes">
+                <ellipse cx="139" cy="62" rx="4.2" ry="5.4" fill="#2c1b36"/>
+                <circle cx="140.5" cy="60" r="1.6" fill="#ffffff"/>
+                <ellipse cx="161" cy="62" rx="4.2" ry="5.4" fill="#2c1b36"/>
+                <circle cx="162.5" cy="60" r="1.6" fill="#ffffff"/>
+              </g>
+              <ellipse cx="131" cy="72" rx="5" ry="3" fill="#ff8f9f" opacity="0.55"/>
+              <ellipse cx="169" cy="72" rx="5" ry="3" fill="#ff8f9f" opacity="0.55"/>
+              <path d="M145 73.5 Q150 78 155 73.5" fill="none" stroke="#7a3340" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- ===== Мальчик (слева): Вова ===== -->
+              <!-- ножки и кроссовки -->
+              <rect x="61" y="126" width="8" height="28" rx="4" fill="#2d3057"/>
+              <rect x="71" y="126" width="8" height="28" rx="4" fill="#2d3057"/>
+              <ellipse cx="63" cy="158" rx="10.5" ry="6" fill="#ffffff"/>
+              <ellipse cx="77" cy="158" rx="10.5" ry="6" fill="#ffffff"/>
+              <!-- худи -->
+              <path d="M48 93 C54 82 86 82 92 93 L94 130 C94 139 46 139 46 130 Z" fill="url(#pairHoodie)"/>
+              <!-- рука вниз -->
+              <path d="M50 102 L41 123" stroke="#514a8a" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="40" cy="126" r="6" fill="#ffe0cc"/>
+              <!-- рука к ней -->
+              <path d="M88 102 L104 112" stroke="#514a8a" stroke-width="11" stroke-linecap="round"/>
+              <!-- голова -->
+              <circle cx="70" cy="60" r="29" fill="#ffe0cc"/>
+              <circle cx="42" cy="64" r="5" fill="#ffd3ba"/>
+              <circle cx="98" cy="64" r="5" fill="#ffd3ba"/>
+              <!-- волосы -->
+              <path d="M41 59 C39 34 52 25 70 25 C89 25 102 36 99 59 C95 48 88 43 80 44 C75 38 61 38 55 46 C49 46 44 50 41 59 Z" fill="url(#pairBoyHair)"/>
+              <path d="M63 29 C64 21 71 21 72 27 C76 21 84 24 82 31 C79 27 75 27 72 30 C69 26 66 27 63 29 Z" fill="url(#pairBoyHair)"/>
+              <!-- глазки, румянец, улыбка -->
+              <g class="char-eyes">
+                <ellipse cx="59" cy="62" rx="4.2" ry="5.4" fill="#2c1b36"/>
+                <circle cx="60.5" cy="60" r="1.6" fill="#ffffff"/>
+                <ellipse cx="81" cy="62" rx="4.2" ry="5.4" fill="#2c1b36"/>
+                <circle cx="82.5" cy="60" r="1.6" fill="#ffffff"/>
+              </g>
+              <ellipse cx="50" cy="72" rx="5" ry="3" fill="#ff8f9f" opacity="0.45"/>
+              <ellipse cx="90" cy="72" rx="5" ry="3" fill="#ff8f9f" opacity="0.45"/>
+              <path d="M64 73.5 Q70 78 76 73.5" fill="none" stroke="#6a3140" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- ===== Соединённые руки и сердечко ===== -->
+              <circle cx="110" cy="112" r="7.5" fill="#ffe2cf"/>
+              <path class="char-heart" d="M110 97 C108 93 102 89 102 85 C102 82 105 80 108 80 C109 80 109.6 81 110 82 C110.4 81 111 80 112 80 C115 80 118 82 118 85 C118 89 112 93 110 97 Z" fill="#ff7fac" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div id="tap-hint" class="tap-hint" aria-hidden="true">
+        <span class="tap-hint__hand">👆</span>
+        <span id="tap-hint-text">Нажми на экран, чтобы прыгнуть</span>
+      </div>
+    </main>
+
+    <!-- Экран-пароль -->
+    <section id="lock-screen" class="overlay overlay--lock is-open" aria-labelledby="lock-title">
+      <div class="lock-card">
+        <div id="lock-badge" class="badge">только для Дашеньки 💌</div>
+        <div class="lock-heart" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lockHeartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff9cc0"/>
+                <stop offset="1" stop-color="#ff4f8b"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 57 S7 42 7 23.5 C7 14.5 14 8 22.5 8 c4.6 0 8.2 2.3 9.5 5.5 C33.3 10.3 36.9 8 41.5 8 C50 8 57 14.5 57 23.5 C57 42 32 57 32 57 Z" fill="url(#lockHeartGrad)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle class="lock-keyhole" cx="32" cy="26" r="5" fill="#ffffff"/>
+            <path class="lock-keyhole" d="M32 29 v9" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 id="lock-title" class="lock-title">Этот подарок — тебе</h1>
+        <p id="lock-text" class="lock-text"></p>
+        <div id="lock-fields" class="lock-fields">
+          <input id="lock-day" class="lock-input" type="text" inputmode="numeric" maxlength="2" placeholder="ДД" autocomplete="off" aria-label="День">
+          <span class="lock-dot">.</span>
+          <input id="lock-month" class="lock-input" type="text" inputmode="numeric" maxlength="2" placeholder="ММ" autocomplete="off" aria-label="Месяц">
+          <span class="lock-dot">.</span>
+          <input id="lock-year" class="lock-input lock-input--year" type="text" inputmode="numeric" maxlength="4" placeholder="ГГГГ" autocomplete="off" aria-label="Год">
+        </div>
+        <p id="lock-hint" class="lock-hint"></p>
+        <p id="lock-error" class="lock-error" aria-live="polite"></p>
+        <button id="lock-btn" class="btn btn--primary btn--lock" type="button">Открыть 💗</button>
+      </div>
+    </section>
+
+    <!-- Стартовый экран -->
+    <section id="start-screen" class="overlay overlay--start" aria-hidden="true" aria-labelledby="start-title">
+      <div class="start-card">
+        <div id="start-badge" class="badge">для Дашеньки 💌</div>
+        <div class="start-heart" aria-hidden="true">💗</div>
+        <h1 id="start-title" class="start-title">Наша история</h1>
+        <p id="start-text" class="start-text"></p>
+        <button id="start-btn" class="btn btn--primary btn--start" type="button">
+          <span id="start-btn-text">Начать</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+        <p id="start-note" class="start-note"></p>
+      </div>
+    </section>
+
+    <!-- Карточка воспоминания -->
+    <section id="memory-modal" class="overlay overlay--sheet" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="memory-title">
+        <div id="memory-photo-wrap" class="sheet__photo no-photo">
+          <img id="memory-photo" class="sheet__img" alt="">
+          <div id="memory-photo-fallback" class="photo-fallback" aria-hidden="true">
+            <span id="memory-fallback-emoji" class="photo-fallback__emoji">💞</span>
+            <span class="photo-fallback__text">Твоё фото появится здесь</span>
+          </div>
+        </div>
+        <div class="sheet__body">
+          <div id="memory-date" class="chip"></div>
+          <h2 id="memory-title" class="sheet__title"></h2>
+          <p id="memory-text" class="sheet__text"></p>
+          <button id="memory-next" class="btn btn--primary" type="button">
+            <span>Дальше</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вопрос -->
+    <section id="quiz-modal" class="overlay overlay--center" aria-hidden="true">
+      <div class="quiz-card" role="dialog" aria-modal="true" aria-labelledby="quiz-question">
+        <div class="chip chip--quiz">Вопрос о нас 💭</div>
+        <h2 id="quiz-question" class="quiz-card__question"></h2>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-hint" class="quiz-hint" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Награда за правильный ответ -->
+    <section id="reward-modal" class="overlay overlay--center overlay--reward" aria-hidden="true">
+      <div class="reward-card" role="dialog" aria-modal="true" aria-labelledby="reward-text">
+        <div id="reward-badge" class="badge badge--reward">Верно! 🎉</div>
+        <div class="reward-gift" aria-hidden="true">🎁</div>
+        <h2 id="reward-text" class="reward-text"></h2>
+        <p id="reward-note" class="reward-note"></p>
+        <button id="reward-next" class="btn btn--primary" type="button">
+          <span>Дальше</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Финал -->
+    <section id="final-screen" class="overlay overlay--final" aria-hidden="true">
+      <div id="final-fx" class="final-fx" aria-hidden="true"></div>
+      <div class="final-card">
+        <div id="final-badge" class="badge badge--final">С Новым годом! 🎄</div>
+        <h2 id="final-title" class="final-title"></h2>
+        <div id="final-collage" class="final-collage"></div>
+        <div id="final-text" class="final-text"></div>
+        <div class="final-family">
+          <div id="final-family-title" class="final-family__title"></div>
+          <div id="final-family-list" class="final-family__list"></div>
+        </div>
+        <p id="final-sign" class="final-sign"></p>
+        <button id="replay-btn" class="btn btn--ghost" type="button">Пройти ещё раз</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <audio id="bgm" preload="auto"></audio>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
